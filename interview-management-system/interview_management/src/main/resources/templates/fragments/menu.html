@@ -1,0 +1,45 @@
+<!-- Sidebar menu-->
+<div th:fragment="menu">
+    <div class="app-sidebar__overlay" data-toggle="sidebar"></div>
+    <aside class="app-sidebar">
+        <div class="app-sidebar__user">
+            <img class="app-sidebar__user-avatar" th:src="@{/static/common/images/logoWeb.webp}" width="50px"
+                alt="Ảnh người dùng" />
+        </div>
+        <hr />
+        <ul class="app-menu">
+            <ul>
+                <li>
+                    <a id="menu-candidates" class="app-menu__item no-underline" href="/api/v1/candidates/list_candidates">
+                        <i class="app-menu__icon bx bx-group"></i>
+                        <span class="app-menu__label">Ứng viên</span>
+                    </a>
+                </li>
+                <li>
+                    <a id="menu-jobs" class="app-menu__item no-underline" href="/api/v1/jobs/list-job">
+                        <i class="app-menu__icon bx bx-briefcase"></i>
+                        <span class="app-menu__label">Công việc</span>
+                    </a>
+                </li>
+                <li>
+                    <a id="menu-interview" class="app-menu__item no-underline" href="/api/v1/interview">
+                        <i class="app-menu__icon bx bx-calendar-check"></i>
+                        <span class="app-menu__label">Phỏng vấn</span>
+                    </a>
+                </li>
+                <li>
+                    <a id="menu-offer" class="app-menu__item no-underline" href="/api/v1/offer/offer-list">
+                        <i class="app-menu__icon bx bx-file"></i>
+                        <span class="app-menu__label">Hợp đồng</span>
+                    </a>
+                </li>
+                <li>
+                    <a id="menu-user" class="app-menu__item no-underline" href="/api/v1/user/get-all-user">
+                        <i class="app-menu__icon bx bx-user"></i>
+                        <span class="app-menu__label">Người dùng</span>
+                    </a>
+                </li>
+            </ul>
+        </ul>
+    </aside>
+</div>

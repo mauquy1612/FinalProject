@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liên kết hết hạn | IMS Recruitment</title>
+</head>
+<body>
+<header>
+    <div class="header-container">
+        <img th:src="@{/static/assets/img/logo/dev.png}" alt="Logo IMS Recruitment" class="logo">
+        <link rel="stylesheet" type="text/css" th:href="@{/static/user/css/link_expired.css}" />
+        <h1 class="header-title">IMS Recruitment</h1>
+    </div>
+</header>
+
+<main>
+    <div class="not-found-container">
+        <h2>Lỗi - Liên kết đã hết hạn</h2>
+        <p>Liên kết này đã hết hạn. Vui lòng quay lại trang chủ và thử lại.</p>
+        <a href="/api/v1/home" class="back-home-btn">Quay lại trang chủ</a>
+    </div>
+</main>
+
+</body>
+</html>

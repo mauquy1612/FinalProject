@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+     <meta charset="UTF-8" />
+     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+     <title>404 - Không tìm thấy trang | IMS Tuyển dụng</title>
+     <link rel="stylesheet" type="text/css" th:href="@{/static/user/css/link_expired.css}" />
+</head>
+
+<body>
+     <header>
+          <div class="header-container">
+               <img th:src="@{/static/assets/img/logo/dev.png}" alt="Logo IMS Tuyển dụng" class="logo" />
+               <h1 class="header-title">IMS Tuyển dụng</h1>
+          </div>
+     </header>
+
+     <main>
+          <div class="not-found-container">
+               <h2>404 - Không tìm thấy trang</h2>
+               <p>
+                    Trang bạn đang tìm không tồn tại. Vui lòng quay lại trang chủ và thử lại.
+               </p>
+               <a href="/api/v1/home" class="back-home-btn">Quay về trang chủ</a>
+          </div>
+     </main>
+</body>
+
+</html>

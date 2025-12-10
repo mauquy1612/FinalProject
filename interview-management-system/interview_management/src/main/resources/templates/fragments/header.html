@@ -1,0 +1,54 @@
+<header class="app-header">
+    <!-- CSS Chính -->
+    <link rel="stylesheet" type="text/css" th:href="@{/static/assets/css/main1.css}" />
+    <link rel="stylesheet" type="text/css" th:href="@{/static/common/css/loading.css}">
+    <link rel="stylesheet" type="text/css" th:href="@{/static/common/css/drop_list_multi_choice.css}" />
+    <link rel="stylesheet" type="text/css" th:href="@{/static/common/css/modal_success.css}" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@latest/css/boxicons.min.css" />
+    
+    <!-- Font-icon -->
+    <link rel="stylesheet" type="text/css" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" />
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.2/css/all.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-confirm/3.3.2/jquery-confirm.min.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+          crossorigin="anonymous" />
+
+    <!-- Nút thu gọn sidebar -->
+    <a class="app-sidebar__toggle" href="#" data-toggle="sidebar" aria-label="Ẩn/Hiện thanh điều hướng bên"></a>
+
+    <!-- Menu góc phải navbar -->
+    <ul class="app-nav" style="display: flex; align-items: center">
+        <!-- Thông tin người dùng -->
+        <li style="margin-right: 10px; text-align: right">
+            <h5 style="color: bisque; margin: 0" id="username"></h5>
+            <h6 style="color: #9dc1d3; margin: 0" id="department"></h6>
+        </li>
+
+        <!-- Biểu tượng người dùng -->
+        <li style="margin-right: 20px">
+            <i class="bx bx-user" style="font-size: 24px; color: whitesmoke"></i>
+        </li>
+
+        <!-- Nút đăng nhập/đăng xuất -->
+        <li>
+            <div class="login-logout">
+                <button id="auth-button">Đăng nhập</button>
+            </div>
+        </li>
+    </ul>
+
+    <!-- Modal tải -->
+    <div class="modal">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- JS -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script th:src="@{/static/auth/auth.js}"></script>
+    <script th:src="@{/static/api/api.js}"></script>
+    <script th:src="@{/static/api/ajaxLoader.js}"></script>
+    <script th:src="@{/static/auth/authGuard.js}"></script>
+    <script th:src="@{/static/common/js/main.js}"></script>
+</header>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Chỉnh sửa hợp đồng</title>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+</head>
+
+<body class="app sidebar-mini rtl">
+    <!-- Thanh điều hướng -->
+    <div th:replace="fragments/header :: header"></div>
+    <!-- Menu bên -->
+    <div th:replace="fragments/menu :: menu"></div>
+
+    <!-- Nội dung chính -->
+    <main class="app-content">
+        <div>
+            <h2>Chỉnh sửa hợp đồng tuyển dụng</h2>
+        </div>
+        <div class="app-title">
+            <ul class="app-breadcrumb breadcrumb side">
+                <li class="breadcrumb-item">
+                    <a href="/offer/offer-list">Danh sách hợp đồng</a>
+                </li>
+                <li class="breadcrumb-item active" aria-current="page">
+                    <a href="#">Chỉnh sửa hợp đồng</a>
+                </li>
+            </ul>
+        </div>
+
+        <form id="editOffer" onsubmit="submitEditForm(event)">
+            <div class="form-container">
+                <div class="row">
+                    <!-- Thông tin ứng viên và vị trí -->
+                    <div class="col-md-6 form-group">
+                        <label class="form-label">Ứng viên<span class="text-danger">*</span></label>
+                        <input type="text" id="candidate-name" class="form-control" th:value="${offer.candidateName}" readonly>
+                    </div>
+                    <div class="col-md-6 form-group">
+                        <label class="form-label">Vị trí<span class="text-danger">*</span></label>
+                        <input type="text" id="position" class="form-control" th:value="${offer.position}" readonly>
+                    </div>
+                    <div class="col-md-6 form-group">
+                        <label class="form-label">Cấp bậc<span class="text-danger">*</span></label>
+                        <input type="text" id="level" class="form-control" th:value="${offer.level}" readonly>
+                    </div>
+                    <div class="col-md-6 form-group">
+                        <label class="form-label">Người phụ trách<span class="text-danger">*</span></label>
+                        <input type="text" id="recruiter" class="form-control" th:value="${offer.recruiter}" readonly>
+                    </div>
+                    <div class="col-md-6 form-group">
+                        <label class="form-label">Thông tin phỏng vấn</label>
+                        <input type="text" id="interviewinfo" class="form-control" th:value="${offer.interviewinfo}" readonly>
+                    </div>
+
+                    <!-- Người phê duyệt, hợp đồng, phòng ban -->
+                    <div class="col-md-6 form-group">
+                        <label class="form-label">Người phê duyệt<span class="text-danger">*</span></label>
+                        <select id="approver" name="approver" class="form-select">
+                            <option value="" disabled>Chọn người phê duyệt</option>
+                            <th:block th:each="m : ${managers}">
+                                <option th:value="${m.getId()}" th:text="${m.getFullname()} + ' (' + ${m.getUsername()} + ')'" th:selected="${m.getId()} == ${offer.getApprover()}"></option>
+                            </th:block>
+                        </select>
+                    </div>
+                    <div class="col-md-6 form-group">
+                        <label class="form-label">Loại hợp đồng<span class="text-danger">*</span></label>
+                        <select class="form-control" id="contractType">
+                            <option value="" disabled>Chọn loại hợp đồng</option>
+                            <option th:each="contracttype : ${contracttypes}" th:value="${contracttype.categoryId}" th:text="${contracttype.categoryValue}" th:selected="${contracttype.categoryId} == ${offer.contractType}">
+                            </option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 form-group">
+                        <label class="form-label">Phòng ban<span class="text-danger">*</span></label>
+                        <select class="form-control" id="department">
+                            <option value="" disabled>Chọn phòng ban</option>
+                            <option th:each="department : ${departments}" th:value="${department.categoryId}" th:text="${department.categoryValue}" th:selected="${department.categoryId} == ${offer.department}">
+                            </option>
+                        </select>
+                    </div>
+
+                    <!-- Thời gian & lương -->
+                    <div class="col-md-6 form-group">
+                        <label class="form-label">Thời hạn hợp đồng<span class="text-danger">*</span></label>
+                        <div class="d-flex justify-content-around">
+                            <div>
+                                <span class="me-2">Từ:</span>
+                                <input type="date" id="periodfrom" class="form-control" th:value="${offer.periodfrom}">
+                            </div>
+                            <div>
+                                <span class="me-2">Đến:</span>
+                                <input type="date" id="periodto" class="form-control" th:value="${offer.periodto}">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 form-group">
+                        <label class="form-label">Hạn phản hồi<span class="text-danger">*</span></label>
+                        <input type="date" id="duedate" class="form-control" th:value="${offer.duedate}">
+                    </div>
+
+                    <div class="col-md-6 form-group">
+                        <label class="form-label">Lương cơ bản<span class="text-danger">*</span></label>
+                        <input type="text" id="salary" class="form-control" th:value="${offer.salary}">
+                    </div>
+
+                    <div class="col-md-6 form-group">
+                        <label class="form-label">Ghi chú</label>
+                        <input type="text" id="OfferNote" class="form-control" th:value="${offer.offerNote}">
+                    </div>
+
+                    <div class="col-md-6 form-group">
+                        <label class="form-label">Ghi chú phỏng vấn</label>
+                        <textarea id="interview-notes" class="form-control" th:text="${#strings.isEmpty(offer.interviewNote) ? 'Không có' : offer.interviewNote}" readonly></textarea>
+                    </div>
+
+                    <input type="hidden" id="interviewId" th:value="${offer.InterviewId}">
+                </div>
+
+                <!-- Nút thao tác -->
+                <div class="d-flex justify-content-center mt-4">
+                    <button type="submit" class="btn btn-primary me-2">Lưu</button>
+                    <button type="button" class="btn btn-secondary" onclick="window.history.back()">Hủy</button>
+                </div>
+            </div>
+        </form>
+
+        <!-- Modal -->
+        <div id="successModal" class="modal-overlay">
+            <div class="modal-content">
+                <h3 th:text="${successMessage}"></h3>
+                <div class="modal-buttons">
+                    <a href="/api/v1/offer/offer-list">
+                        <button class="btn btn-success">OK</button>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div id="failModal" class="modal-overlay">
+            <div class="modal-content">
+                <h3 th:text="${errorMessage}"></h3>
+                <div class="modal-buttons">
+                    <button class="btn btn-danger" onclick="hideFailModal()">OK</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- CSS & JS -->
+    <link rel="stylesheet" type="text/css" th:href="@{/static/offer/css/offer_create.css}" />
+    <link rel="stylesheet" type="text/css" th:href="@{/static/common/css/modal_success.css}" />
+    <script th:src="@{/static/common/js/main.js}"></script>
+    <script th:src="@{/static/offer/js/offer_create.js}"></script>
+    <script th:src="@{/static/offer/js/offer_edit.js}"></script>
+    <script th:src="@{/static/offer/js/submit_offer.js}"></script>
+    <script th:src="@{/static/offer/js/offer_format.js}"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-confirm/3.3.2/jquery-confirm.min.js"></script>
+</body>
+</html>

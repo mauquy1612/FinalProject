@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nhắc nhở lịch phỏng vấn</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            background-color: #fff;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+
+        .reminder {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .details {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+
+        .details-row {
+            margin: 10px 0;
+        }
+
+        .highlight {
+            color: #0066cc;
+            font-weight: bold;
+        }
+
+        p {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .footer {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #999;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #0066cc;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+
+        #direction-button {
+            color: #fff !important;
+            text-decoration: none;
+        }
+
+        .button:hover,
+        .button:visited,
+        .button:active {
+            background-color: #003acc;
+            transition: 0.3s;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Thư nhắc nhở lịch phỏng vấn</h2>
+        <p class="reminder">
+            Kính gửi <span th:text="${candidateName}"></span>,
+        </p>
+        <p th:if="${daysUntilInterview != null && daysUntilInterview != ''}">
+            Đây là thư nhắc nhở rằng bạn có một buổi phỏng vấn sẽ diễn ra trong
+            <span class="highlight" th:text="${daysUntilInterview}"></span> ngày tới.
+        </p>
+
+        <div class="details">
+            <div class="details-row">
+                <strong>Ngày:</strong>
+                <span th:text="${scheduleDate}"></span>
+            </div>
+            <div class="details-row">
+                <strong>Thời gian:</strong>
+                <span th:text="${startTime}"></span> - <span th:text="${endTime}"></span>
+            </div>
+            <div class="details-row">
+                <strong>Địa điểm:</strong>
+                <span th:text="${location}"></span>
+            </div>
+            <div class="details-row" th:if="${meetingLink != null}">
+                <strong>Link họp:</strong>
+                <a th:href="${meetingLink}" th:text="${meetingLink}"></a>
+            </div>
+        </div>
+
+        <p>
+            Để xem chi tiết về lịch phỏng vấn này, vui lòng nhấn nút bên dưới:
+        </p>
+        <a class="button" id="direction-button" th:href="${interviewURL}">Xem chi tiết phỏng vấn</a>
+
+        <div class="footer">
+            <p>
+                Trân trọng,<br />
+                Đội ngũ IMS
+            </p>
+            <p>
+                <small>Đây là email tự động, vui lòng không trả lời thư này.</small>
+            </p>
+        </div>
+    </div>
+</body>
+
+</html>

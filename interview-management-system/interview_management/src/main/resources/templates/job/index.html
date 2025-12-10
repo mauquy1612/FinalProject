@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Tải lên Excel</title>
+</head>
+<body>
+    <input type="file" id="fileInput" accept=".xlsx" />
+    <button onclick="uploadExcelFile()">Tải lên tệp Excel</button>
+
+    <script>
+        const uploadExcelFile = () => {
+            const fileInput = document.getElementById('fileInput');
+            const file = fileInput.files[0];
+
+            if (!file) {
+                alert("Vui lòng chọn tệp Excel để tải lên!");
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append("file", file);
+
+            fetch("/api/v1/upload-excel", {
+                method: "POST",
+                body: formData
+            })
+                .then(response => response.text())
+                .then(result => {
+                    console.log("Phản hồi từ máy chủ:", result);
+                    alert("Tải lên thành công!");
+                })
+                .catch(error => {
+                    console.error("Lỗi:", error);
+                    alert("Đã xảy ra lỗi khi tải lên.");
+                });
+        };
+    </script>
+</body>
+</html>

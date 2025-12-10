@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thông báo xử lý đề xuất</title>
+</head>
+
+<body>
+    <div class="container">
+        <p class="reminder" th:text="'Email này được gửi từ hệ thống IMS. Bạn có một đề xuất cần xử lý cho ứng viên ' 
+            + ${candidateName} + ' cho vị trí ' + ${position} + ' trước ngày ' + ${duedate} + 
+            ', hợp đồng đã được đính kèm trong email (vui lòng không phản hồi email này).'">
+        </p>
+
+        <p th:text="'Vui lòng truy cập liên kết sau để thực hiện hành động: ' + ${offerLink}"></p>
+
+        <p th:text="'Nếu có bất kỳ vấn đề nào xảy ra, vui lòng liên hệ với người tuyển dụng ' + ${approver} + 
+            '. Chúng tôi xin lỗi vì sự bất tiện này.'">
+        </p>
+
+        <p>Trân trọng,<br>Đội ngũ IMS<br><br>Đính kèm: CV của ứng viên</p>
+    </div>
+</body>
+
+</html>

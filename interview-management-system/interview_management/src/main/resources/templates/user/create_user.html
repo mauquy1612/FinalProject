@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Thêm người dùng</title>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <link rel="stylesheet" type="text/css" th:href="@{/static/common/css/main.css}" />
+    <link rel="stylesheet" type="text/css" th:href="@{/static/user/css/create_user.css}" />
+</head>
+
+<body class="app sidebar-mini rtl">
+    <!-- Popup xác nhận -->
+    <div id="confirmationPopup" class="popup-overlay">
+        <div class="popup-content">
+            <h4>Bạn có muốn thêm người dùng này không?</h4>
+            <div class="popup-buttons">
+                <button id="confirmYes" class="btn btn-primary">Có</button>
+                <button id="confirmNo" class="btn btn-secondary">Không</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Popup thành công -->
+    <div id="successPopup" class="popup-overlay" style="display: none;">
+        <div class="popup-content">
+            <div style="text-align: center; font-size: 3em; color: green;">
+                &#10004;
+            </div>
+            <h4 style="text-align: center;">Tạo người dùng thành công</h4>
+        </div>
+    </div>
+
+    <!-- Popup thất bại -->
+    <div id="failPopup" class="popup-overlay" style="display: none;"></div>
+
+    <div th:replace="fragments/header :: header"></div>
+    <div th:replace="fragments/menu :: menu"></div>
+
+    <main class="app-content">
+        <div class="container-fluid">
+            <h2 class="my-4">Thêm người dùng</h2>
+            <div class="app-title">
+                <ul class="app-breadcrumb breadcrumb side">
+                    <li class="breadcrumb-item"><a href="#" style="color: black; font-size: 1.2em;">Danh sách người dùng</a></li>
+                    <li class="breadcrumb-item active" aria-current="page" style="color: black; font-size: 1.2em;"><span>Thêm người dùng</span></li>
+                </ul>
+            </div>
+
+            <form id="userForm">
+                <div class="row mb-4">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label"><b>Họ và tên</b></label>
+                        <input type="text" class="form-control" name="fullname" placeholder="Nhập họ tên..." required/>
+                        <div id="fullnameError" class="text-danger" style="display:none;"></div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label"><b>Email</b></label>
+                        <input type="email" class="form-control" name="email" id="email" placeholder="Nhập email..." required/>
+                        <div id="emailError" class="text-danger" style="display:none;"></div>
+                    </div>
+                </div>
+
+                <div class="row mb-4">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label"><b>Ngày sinh</b></label>
+                        <input type="date" class="form-control" name="dob" id="dob" required/>
+                        <div id="dobError" class="text-danger" style="display:none;"></div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label"><b>Số điện thoại</b></label>
+                        <input type="text" class="form-control" name="phoneNo" id="phoneNo" placeholder="Nhập số điện thoại..."/>
+                        <div id="phoneNoError" class="text-danger" style="display:none;"></div>
+                    </div>
+                </div>
+                
+                <div class="row mb-4">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label"><b>Vai trò</b></label>
+                        <select class="form-select" name="role" required>
+                            <option value="">Chọn vai trò</option>
+                            <option th:each="role : ${roles}" th:value="${role.categoryId}" th:text="${role.categoryValue}"></option>
+                        </select>
+                        <div id="roleError" class="text-danger" style="display:none;"></div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label"><b>Trạng thái</b></label>
+                        <select class="form-select" name="status" required>
+                            <option value="">Chọn trạng thái</option>
+                            <option th:each="status : ${statuses}" th:value="${status.categoryId}" th:text="${status.categoryValue}"></option>
+                        </select>
+                        <div id="statusError" class="text-danger" style="display:none;"></div>
+                    </div>
+                </div>
+
+                <div class="row mb-4">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label"><b>Địa chỉ</b></label>
+                        <input type="text" class="form-control" name="address" placeholder="Nhập địa chỉ..." required/>
+                        <div id="addressError" class="text-danger" style="display:none;"></div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label"><b>Giới tính</b></label>
+                        <select class="form-select" name="gender" required>
+                            <option value="">Chọn giới tính</option>
+                            <option th:each="gender : ${genders}" th:value="${gender.categoryId}" th:text="${gender.categoryValue}"></option>
+                        </select>
+                        <div id="genderError" class="text-danger" style="display:none;"></div>
+                    </div>
+                </div>
+
+                <div class="row mb-4">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label"><b>Phòng ban</b></label>
+                        <select class="form-select" name="department" required>
+                            <option value="">Chọn phòng ban</option>
+                            <option th:each="department : ${departments}" th:value="${department.categoryId}" th:text="${department.categoryValue}"></option>
+                        </select>
+                        <div id="departmentError" class="text-danger" style="display:none;"></div>
+                    </div>
+                    <div class="col-lg-6 mb-3">
+                        <label class="form-label"><b>Ghi chú</b></label>
+                        <input type="text" class="form-control" name="note" placeholder="Ghi chú (nếu có)"/>
+                        <div id="noteError" class="text-danger" style="display:none;"></div> 
+                    </div>
+                </div>
+
+                <!-- Thông báo -->
+                <div id="message" style="display:none;font-size: larger;"></div>
+
+                <!-- Nút hành động -->
+                <div class="row justify-content-center mt-5">
+                    <div class="col-md-6 text-center">                
+                        <button type="button" class="btn btn-primary btn-lg me-4" id="submitBtn">Lưu</button>
+                        <button type="button" class="btn btn-secondary btn-lg" onclick="window.location.href='/api/v1/user/get-all-user'">Hủy</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script th:src="@{/static/user/js/create_user.js}"></script>      
+</body>
+</html>

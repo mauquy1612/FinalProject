@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang chủ - Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{static/assets/css/home/home-style.css}">
+</head>
+
+<body>
+    <!-- Particles background -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Main container -->
+    <div class="container">
+        <!-- Welcome section -->
+        <div class="welcome">
+            <h1>Chào mừng trở lại! 👋</h1>
+            <p>Quản lý công việc hiệu quả mỗi ngày</p>
+        </div>
+
+        <!-- Clock -->
+        <div class="clock-container">
+            <div class="clock-item">
+                <div class="circle" id="hour-circle">
+                    <span id="hours" style="font-size: 52px; font-weight: 700; color: #2c3e50;">00</span>
+                </div>
+                <p>Giờ</p>
+            </div>
+            <div class="clock-item">
+                <div class="circle" id="minute-circle">
+                    <span id="minutes" style="font-size: 52px; font-weight: 700; color: #2c3e50;">00</span>
+                </div>
+                <p>Phút</p>
+            </div>
+            <div class="clock-item">
+                <div class="circle" id="second-circle">
+                    <span id="seconds" style="font-size: 52px; font-weight: 700; color: #2c3e50;">00</span>
+                </div>
+                <p>Giây</p>
+            </div>
+            <div class="period" id="period">AM</div>
+        </div>
+
+        <!-- Feature cards -->
+        <div class="features">
+            <a href="/api/v1/candidates/list_candidates" class="feature-card">
+                <i class="fas fa-user-tie"></i>
+                <h3>Ứng viên</h3>
+            </a>   
+            <a href="/api/v1/jobs/list-job" class="feature-card">
+                <i class="fas fa-briefcase"></i>
+                <h3>Công việc</h3>
+            </a>         
+            <a href="/api/v1/interview" class="feature-card">
+                <i class="fas fa-calendar-day"></i>
+                <h3>Phỏng vấn</h3>
+            </a>
+            <a href="/api/v1/offer/offer-list" class="feature-card">
+                <i class="fas fa-file-contract"></i>
+                <h3>Hợp đồng</h3>
+            </a>
+            <a href="/api/v1/user/get-all-user" class="feature-card">
+                <i class="fas fa-users"></i>
+                <h3>Người dùng</h3>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Clock functionality
+        function updateClock() {
+            const now = new Date();
+            const hours = now.getHours() % 12 || 12;
+            const minutes = now.getMinutes();
+            const seconds = now.getSeconds();
+
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+            document.getElementById('period').textContent = now.getHours() >= 12 ? 'PM' : 'AM';
+
+            document.getElementById('hour-circle').style.setProperty('--progress', `${(hours / 12) * 360}deg`);
+            document.getElementById('minute-circle').style.setProperty('--progress', `${(minutes / 60) * 360}deg`);
+            document.getElementById('second-circle').style.setProperty('--progress', `${(seconds / 60) * 360}deg`);
+        }
+
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // Create particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.width = Math.random() * 5 + 2 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        createParticles();
+    </script>
+</body>
+
+</html>

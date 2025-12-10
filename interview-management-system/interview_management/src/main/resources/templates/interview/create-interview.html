@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Trang chung</title>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- CSS -->
+    <link rel="stylesheet" type="text/css" th:href="@{/static/interview/css/interview_create.css}" />
+    <link rel="stylesheet" type="text/css" th:href="@{/static/assets/css/drop_list_multi_choice.css}" />
+    <link rel="stylesheet" type="text/css" th:href="@{/static/common/css/modal_success.css}" />
+    <!-- JS -->
+    <script th:src="@{/static/common/js/main.js}"></script>
+    <script th:src="@{/static/common/js/drop_list_multi_choice.js}"></script>
+    <script th:src="@{/static/interview/js/create_interview.js}"></script>
+    <script th:src="@{/static/interview/js/render_data.js}"></script>
+    <script th:src="@{/static/interview/js/common_interview.js}"></script>
+    <script th:src="@{/static/common/js/drop_down_menu.js}"></script>
+    <script th:src="@{/static/common/js/display_errors.js}"></script>
+</head>
+
+<body class="app sidebar-mini rtl">
+    <!-- Navbar-->
+    <div th:replace="fragments/header :: header"></div>
+    <!-- Sidebar menu-->
+    <div th:replace="fragments/menu :: menu"></div>
+
+    <main class="app-content">
+        <div>
+            <h2>Lịch phỏng vấn</h2>
+        </div>
+        <div class="app-title">
+            <ul class="app-breadcrumb breadcrumb side">
+                <li class="breadcrumb-item">
+                    <a th:href="@{/interview}">Danh sách lịch phỏng vấn</a>
+                </li>
+                <li class="breadcrumb-item active" aria-current="page">
+                    <a th:href="@{/interview/create}">Tạo lịch phỏng vấn mới</a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="form-container">
+            <div class="row">
+
+                <!-- Tiêu đề -->
+                <div class="col-md-6 form-group">
+                    <label for="interview_title" class="form-label">Tiêu đề lịch phỏng vấn <span class="text-danger">*</span></label>
+                    <input type="text" id="interview_title" class="form-control" placeholder="Nhập tiêu đề..."/>
+                    <p class="error text-danger"></p>
+                </div>
+
+                <!-- Công việc -->
+                <div class="col-md-6 form-group">
+                    <label for="interview_job" class="form-label">Công việc <span class="text-danger">*</span></label>
+                    <select id="interview_job" class="form-select">
+                        <option value="0" disabled selected>Chọn công việc</option>
+                        <th:block th:each="j : ${job_list}">
+                            <option th:value="${j.jobId}" th:text="${j.title}"></option>
+                        </th:block>
+                    </select>
+                    <p class="error text-danger"></p>
+                </div>
+
+                <!-- Ứng viên -->
+                <div class="col-md-6 form-group">
+                    <label for="interview_candidate" class="form-label">Ứng viên <span class="text-danger">*</span></label>
+                    <select id="interview_candidate" class="form-select">
+                        <option value="0" disabled selected>Chọn ứng viên</option>
+                        <th:block th:each="c : ${candidate_list}">
+                            <option th:value="${c.id}" th:text="${c.fullName + '(' + c.status + ')'}"></option>
+                        </th:block>
+                    </select>
+                    <p class="error text-danger"></p>
+                </div>
+
+                <!-- Người phỏng vấn -->
+                <div class="col-md-6 form-group">
+                    <label for="interviewer_select" class="form-label">Người phỏng vấn <span class="text-danger">*</span></label>
+                    <select name="interviewer_select" id="interviewer_select" onchange="removeError()" multiple>
+                        <tr th:each="interviewer : ${interviewers}">
+                            <option th:value="${interviewer.id}" th:text="${interviewer.username}"></option>
+                        </tr>
+                    </select>
+                    <input type="hidden" id="interviewer_tag">
+                    <p class="error text-danger"></p>
+                </div>
+
+                <!-- Ngày phỏng vấn -->
+                <div class="col-md-6 form-group">
+                    <label for="interview_schedule" class="form-label">Ngày phỏng vấn <span class="text-danger">*</span></label>
+                    <input type="date" id="interview_schedule" name="schedule" class="form-control">
+                    <p class="error text-danger"></p>
+                </div>
+
+                <!-- Địa điểm -->
+                <div class="col-md-6 form-group">
+                    <label for="interview_location" class="form-label">Địa điểm</label>
+                    <input type="text" id="interview_location" class="form-control" placeholder="Nhập địa điểm..." />
+                    <p class="error text-danger"></p>
+                </div>
+
+                <!-- Giờ bắt đầu & kết thúc -->
+                <div class="col-md-6 form-group" style="margin-top: 2rem;">
+                    <div class="d-flex justify-content-around">
+                        <label for="startTime" class="form-label">Bắt đầu <span class="text-danger">*</span></label>
+                        <div>
+                            <input type="time" id="startTime" name="startTime" class="form-control">
+                            <p class="error text-danger"></p>
+                        </div>
+                        <label for="endTime" class="form-label">Kết thúc <span class="text-danger">*</span></label>
+                        <div>
+                            <input type="time" id="endTime" name="endTime" class="form-control">
+                            <p class="error text-danger"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Người phụ trách -->
+                <div class="col-md-6 form-group">
+                    <label for="interview_recruiter" class="form-label">Người phụ trách <span class="text-danger">*</span></label>
+                    <select id="interview_recruiter" class="form-select">
+                        <option value="0" selected>Chọn người phụ trách</option>
+                        <th:block th:each="r : ${recruiter_list}">
+                            <option th:value="${r.id}" th:text="${r.username}"></option>
+                        </th:block>
+                    </select>
+                    <button type="button" id="assignMeBtn" class="btn btn-link mt-2 p-0" onclick="assignMe()">Gán cho tôi</button>
+                    <p class="error text-danger"></p>
+                </div>
+
+                <!-- Ghi chú -->
+                <div class="col-md-6 form-group">
+                    <label for="note" class="form-label">Ghi chú</label>
+                    <textarea id="note" class="form-control" placeholder="Nhập ghi chú..."></textarea>
+                    <p class="error text-danger"></p>
+                </div>
+
+                <!-- Link cuộc họp -->
+                <div class="col-md-6 form-group">
+                    <label for="meetingLink" class="form-label">Link họp</label>
+                    <input type="url" id="meetingLink" name="meetingLink" class="form-control" placeholder="https://example.com/meeting">
+                    <button class="btn btn-outline-secondary" type="button" id="copyLinkBtn">
+                        <i class="fas fa-copy"></i>
+                    </button>
+                    <p class="error text-danger"></p>
+                </div>
+
+                <!-- Nút -->
+                <div class="d-flex justify-content-center mt-4">
+                    <button onclick="submitForm()" class="btn btn-primary me-2">Lưu</button>
+                    <button type="button" onclick="goPrev()" class="btn btn-secondary">Hủy</button>
+                </div>
+            </div>
+
+            <!-- Modal Thành công -->
+            <div id="createInterviewModalSuccess" class="modal-overlay">
+                <div class="modal-content">
+                    <h4>Đã tạo lịch phỏng vấn thành công</h4>
+                    <div class="modal-buttons">
+                        <button class="btn btn-success" onclick="redirectToMain()">OK</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Thất bại -->
+            <div id="createInterviewModalError" class="modal-overlay">
+                <div class="modal-content">
+                    <h4>Tạo lịch phỏng vấn thất bại</h4>
+                    <div class="modal-buttons">
+                        <button class="btn btn-danger" onclick="closeModal('createInterviewModalError')">OK</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-confirm/3.3.2/jquery-confirm.min.js"></script>
+</body>
+</html>

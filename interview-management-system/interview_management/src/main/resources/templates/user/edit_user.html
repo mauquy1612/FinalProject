@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Chỉnh sửa người dùng</title>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <link rel="stylesheet" type="text/css" th:href="@{/static/common/css/main.css}" />
+    <link rel="stylesheet" type="text/css" th:href="@{/static/user/css/edit_user.css}" />
+</head>
+
+<body class="app sidebar-mini rtl">
+    <div th:replace="fragments/header :: header"></div>
+    <div th:replace="fragments/menu :: menu"></div>
+    <main class="app-content">
+        <div class="container-fluid">
+            <h2 class="my-4">Chỉnh sửa người dùng</h2>
+            <div class="app-title">
+                <ul class="app-breadcrumb breadcrumb side">
+                    <li class="breadcrumb-item"><a href="#" style="color: black; font-size: 1.2em;">Danh sách người dùng</a></li>
+                    <li class="breadcrumb-item active" aria-current="page" style="color: black; font-size: 1.2em;"><span>Chỉnh sửa người dùng</span></li>
+                </ul>
+            </div>
+
+            <form id="userForm">
+                <input type="hidden" id="userId" th:value="${UserDTO.id}" />
+
+                <!-- Họ tên và Email -->
+                <div class="row mb-4">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label"><b>Họ và tên</b></label>
+                        <input type="text" class="form-control" name="fullname" placeholder="Nhập họ tên..." th:value="${UserDTO.fullname}" required/>
+                        <div class="text-danger" id="fullnameError" style="display:none;"></div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label"><b>Email</b></label>
+                        <input type="email" class="form-control" name="email" id="email" placeholder="Nhập email..." th:data-original-email="${UserDTO.email}" th:value="${UserDTO.email}" />
+                        <div id="emailError" class="text-danger" style="display:none;"></div>
+                        <input type="hidden" id="originalEmail" th:value="${UserDTO.email}" />
+                    </div>
+                </div>
+
+                <!-- Ngày sinh và Số điện thoại -->
+                <div class="row mb-4">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label"><b>Ngày sinh</b></label>
+                        <input type="date" class="form-control" name="dob" id="dob" th:value="${UserDTO.dob}" />
+                        <div id="dobError" class="text-danger" style="display:none;"></div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label"><b>Số điện thoại</b></label>
+                        <input type="text" class="form-control" name="phoneNo" id="phoneNo" placeholder="Nhập số điện thoại..." th:data-original-phoneno="${UserDTO.phoneNo}" th:value="${UserDTO.phoneNo}" oninput="this.value = this.value.replace(/[^0-9]/g, '');" maxlength="15" />
+                        <div id="phoneNoError" class="text-danger" style="display:none;"></div>
+                    </div>
+                </div>
+
+                <!-- Vai trò và Trạng thái -->
+                <div class="row mb-4">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label"><b>Vai trò</b></label>
+                        <select class="form-select" name="role" required>
+                            <option value="">Chọn vai trò</option>
+                            <option th:each="role : ${roles}" th:value="${role.categoryId}" th:text="${role.categoryValue}" th:selected="${role.categoryValue == UserDTO.role}"></option>
+                        </select>
+                        <div class="text-danger" id="roleError" style="display:none;"></div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label"><b>Trạng thái</b></label>
+                        <select class="form-select" name="status" required>
+                            <option value="">Chọn trạng thái</option>
+                            <option th:each="status : ${statuses}" th:value="${status.categoryId}" th:text="${status.categoryValue}" th:selected="${status.categoryValue == UserDTO.status}"></option>
+                        </select>
+                        <div class="text-danger" id="statusError" style="display:none;"></div>
+                    </div>
+                </div>
+
+                <!-- Địa chỉ và Giới tính -->
+                <div class="row mb-4">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label"><b>Địa chỉ</b></label>
+                        <input type="text" class="form-control" name="address" placeholder="Nhập địa chỉ..." th:value="${UserDTO.address}" required/>
+                        <div class="text-danger" id="addressError" style="display:none;"></div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label"><b>Giới tính</b></label>
+                        <select class="form-select" name="gender" required>
+                            <option value="">Chọn giới tính</option>
+                            <option th:each="gender : ${genders}" th:value="${gender.categoryId}" th:text="${gender.categoryValue}" th:selected="${gender.categoryValue == UserDTO.gender}"></option>
+                        </select>
+                        <div class="text-danger" id="genderError" style="display:none;"></div>
+                    </div>
+                </div>
+
+                <!-- Phòng ban và Ghi chú -->
+                <div class="row mb-4">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label"><b>Phòng ban</b></label>
+                        <select class="form-select" name="department" required>
+                            <option value="">Chọn phòng ban</option>
+                            <option th:each="department : ${departments}" th:value="${department.categoryId}" th:text="${department.categoryValue}" th:selected="${department.categoryValue == UserDTO.department}"></option>
+                        </select>
+                        <div class="text-danger" id="departmentError" style="display:none;"></div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label"><b>Ghi chú</b></label>
+                        <input type="text" class="form-control" name="note" th:value="${UserDTO.note}" />
+                        <div class="text-danger" id="noteError" style="display:none;"></div>
+                    </div>
+                </div>
+
+                <!-- Nút hành động -->
+                <div class="row justify-content-center mt-5">
+                    <div class="col-md-6 text-center">
+                        <button type="button" class="btn btn-primary btn-lg me-4" id="submitBtn">Lưu</button>
+                        <button type="button" class="btn btn-secondary btn-lg" th:onclick="'window.location.href=\'/api/v1/user/user_detail/' + ${UserDTO.id} + '\''">Hủy</button>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Popup xác nhận -->
+            <div id="confirmationPopup" class="popup-overlay">
+                <div class="popup-content">
+                    <h4>Bạn có muốn cập nhật thông tin người dùng này không?</h4>
+                    <div class="popup-buttons">
+                        <button id="confirmYes" class="btn btn-primary">Có</button>
+                        <button id="confirmNo" class="btn btn-secondary">Không</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Popup thành công -->
+            <div id="successPopup" class="popup-overlay" style="display: none;">
+                <div class="popup-content">
+                    <div style="text-align: center; font-size: 3em; color: green;">&#10004;</div>
+                    <h4 style="text-align: center;">Cập nhật thành công</h4>
+                </div>
+            </div>
+
+            <!-- Popup lỗi -->
+            <div id="failPopup" class="popup-overlay" style="display: none;"></div>
+        </div>
+    </main>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script th:src="@{/static/user/js/edit_user.js}"></script>      
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Chi tiết hợp đồng</title>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+</head>
+
+<body onload="time()" class="app sidebar-mini rtl">
+    <div th:replace="fragments/header :: header"></div>
+    <div th:replace="fragments/menu :: menu"></div>
+
+    <main class="app-content">
+        <div>
+            <h2>Hợp đồng tuyển dụng</h2>
+        </div>
+
+        <div class="app-title">
+            <ul class="app-breadcrumb breadcrumb side">
+                <li class="breadcrumb-item">
+                    <a href="/api/v1/offer/offer-list">Danh sách hợp đồng</a>
+                </li>
+                <li class="breadcrumb-item active" aria-current="page">
+                    <a th:href="@{/offer/offer-detail/{id}(id=${offer.getInterviewId()})}">Chi tiết hợp đồng</a>
+                </li>
+            </ul>
+        </div>
+
+        <p class="col-md-12 text-end" style="font-style: italic"
+            th:text="'Tạo lúc ' + ${offer.formattedCreateDate} + ', cập nhật bởi ' + ${offer.modifiedBy} + ' lúc ' + ${offer.formattedModifiedDate}">
+        </p>
+
+        <div class="view-container">
+            <div class="row">
+                <!-- Nút hành động -->
+                <div class="col-md-12 d-flex justify-content-end" th:if="${isManagerOrAdmin && offer.status == 1}">
+                    <button type="button" class="btn btn-success mr-2" th:onclick="'approveOffer(' + ${offer.InterviewId} + ')'">Phê duyệt</button>
+                    <button type="button" class="btn btn-danger mr-2" th:onclick="'rejectOffer(' + ${offer.InterviewId} + ')'">Từ chối</button>
+                    <button type="button" class="btn btn-warning mr-2" th:onclick="'cancelOffer(' + ${offer.InterviewId} + ')'">Hủy hợp đồng</button>
+                </div>
+
+                <div class="col-md-12 d-flex justify-content-end" th:if="${isNotEnterview && offer.status == 2}">
+                    <button type="button" class="btn btn-light-blue mr-2" th:onclick="'sentOffer(' + ${offer.InterviewId} + ')'">Đánh dấu đã gửi cho ứng viên</button>
+                    <button type="button" class="btn btn-warning mr-2" th:onclick="'cancelOffer(' + ${offer.InterviewId} + ')'">Hủy hợp đồng</button>
+                </div>
+
+                <div class="col-md-12 d-flex justify-content-end" th:if="${isNotEnterview && offer.status == 4}">
+                    <button type="button" class="btn btn-light-blue mr-2" th:onclick="'acceptOffer(' + ${offer.InterviewId} + ')'">Đã chấp nhận</button>
+                    <button type="button" class="btn btn-light-pink mr-2" th:onclick="'declinedOffer(' + ${offer.InterviewId} + ')'">Từ chối</button>
+                    <button type="button" class="btn btn-warning mr-2" th:onclick="'cancelOffer(' + ${offer.InterviewId} + ')'">Hủy hợp đồng</button>
+                </div>
+
+                <div class="col-md-12 d-flex justify-content-end" th:if="${isNotEnterview && offer.status == 5}">
+                    <button type="button" class="btn btn-warning mr-2" th:onclick="'cancelOffer(' + ${offer.InterviewId} + ')'">Hủy hợp đồng</button>
+                </div>
+
+                <div id="statusOfferError" class="alert alert-danger" th:if="${statusOfferError != null}" th:text="${statusOfferError}"></div>
+
+                <!-- Thông tin hợp đồng -->
+                <div class="col-md-6 info-row">
+                    <label for="candidate-name" class="label">Ứng viên:</label>
+                    <span class="value" th:text="${offer.candidateName}"></span>
+                </div>
+                <div class="col-md-6 info-row">
+                    <label for="position" class="label">Vị trí:</label>
+                    <span class="value" th:text="${offer.position}"></span>
+                </div>
+                <div class="col-md-6 info-row">
+                    <label for="level" class="label">Cấp bậc:</label>
+                    <span class="value" th:text="${offer.level}"></span>
+                </div>
+                <div class="col-md-6 info-row">
+                    <label for="approve" class="label">Người phê duyệt:</label>
+                    <span class="value" th:text="${offer.approver}"></span>
+                </div>
+                <div class="col-md-6 info-row">
+                    <label for="recruiter" class="label">Người phụ trách:</label>
+                    <span class="value" th:text="${offer.recruiter}"></span>
+                </div>
+                <div class="col-md-6 info-row">
+                    <label for="contract-type" class="label">Loại hợp đồng:</label>
+                    <span class="value" th:text="${offer.contractType}"></span>
+                </div>
+                <div class="col-md-6 info-row">
+                    <label for="department" class="label">Phòng ban:</label>
+                    <span class="value" th:text="${offer.department}"></span>
+                </div>
+                <div class="col-md-6 info-row">
+                    <label for="interview-info" class="label">Thông tin phỏng vấn:</label>
+                    <span class="value" th:text="${offer.interviewinfo}"></span>
+                </div>
+                <div class="col-md-6 info-row">
+                    <label for="contract-period" class="label">Thời hạn hợp đồng:</label>
+                    <div class="date-range">
+                        <span class="value" th:text="'Từ: ' + ${offer.periodfrom}"></span>
+                        <span class="value" th:text="'Đến: ' + ${offer.periodto}"></span>
+                    </div>
+                </div>
+                <div class="col-md-6 info-row">
+                    <label for="due-date" class="label">Hạn phản hồi:</label>
+                    <span class="value" th:text="${offer.duedate}"></span>
+                </div>
+                <div class="col-md-6 info-row">
+                    <label for="basic-salary" class="label">Lương cơ bản:</label>
+                    <span id="basic-salary" class="value" th:text="${offer.salary}"></span>
+                </div>
+                <div class="col-md-6 info-row">
+                    <label for="status" class="label">Trạng thái:</label>
+                    <span id="status" class="value" th:text="${offer.status}"></span>
+                </div>
+                <div class="col-md-6 info-row">
+                    <label for="interview-notes" class="label">Ghi chú phỏng vấn:</label>
+                    <span class="value" th:text="${#strings.isEmpty(offer.note) ? 'Không có' : offer.note}"></span>
+                </div>
+                <div class="col-md-6 info-row">
+                    <label for="note" class="label">Ghi chú:</label>
+                    <span class="value" th:text="${#strings.isEmpty(offer.OfferNote) ? 'Không có' : offer.OfferNote}"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Nút điều hướng -->
+        <div class="buttons">
+            <a th:href="@{/offer/offer-edit/{id}(id=${offer.getInterviewId()})}">
+                <button type="button" class="btn btn-primary" th:if="${offer.status == 1}">Chỉnh sửa</button>
+            </a>
+            <button type="button" class="btn btn-secondary" onclick="window.history.back()">Quay lại</button>
+        </div>
+    </main>
+
+    <!-- CSS & JS -->
+    <link rel="stylesheet" type="text/css" th:href="@{/static/offer/css/offer_detail.css}" />
+    <script th:src="@{/static/offer/js/submit_offer.js}"></script>
+    <script th:src="@{/static/offer/js/offer_format.js}"></script>
+    <script th:src="@{/static/offer/js/confirm_change.js}"></script>
+    <script th:src="@{/static/common/js/main.js}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-confirm/3.3.2/jquery-confirm.min.js"></script>
+</body>
+</html>

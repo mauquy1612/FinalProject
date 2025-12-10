@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Đặt lại mật khẩu</title>
+    </head>
+    <body>
+        <div class="container">
+            <!-- Nội dung thông báo -->
+            <p class="greeting" th:text="'Email này được gửi từ hệ thống IMS.'"></p>
+            <p th:text="'Tài khoản của bạn đã được tạo. Vui lòng sử dụng thông tin đăng nhập sau để truy cập hệ thống:'"></p>
+            <ul> 
+                <li th:text="'Tên đăng nhập: ' + ${email}|"></li>
+                <li th:text="'Mật khẩu: ' + ${password}|"></li>
+            </ul>
+            <p>Truy cập trang đăng nhập tại: https://jobnet.click/api/v1/auth/login</p>
+            <p th:text="'Nếu có bất kỳ sự cố nào xảy ra, vui lòng liên hệ với người tuyển dụng ' + ${owner} + '. Xin lỗi vì sự bất tiện này.'"></p>
+            <p>Trân trọng!</p><br>
+            <p>Đội ngũ IMS.</p>
+        </div>
+    </body>
+</html>
